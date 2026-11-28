@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Varsha</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<section id="top">
+  <div class="walk"><div class="stage bob"><img src="images/shy-bear.png" alt="A shy little bear holding a tiny heart"></div></div>
+  <h1 id="t" data-t="Vaave&#128150, I’m sorry.">Vaave &#128150, I’m sorry.</h1>
+  <p class="sub rv" style="--d:3s">I made this for you. Please open it slowly.</p>
+  <button class="btn rv" style="--d:3.3s" id="start">Start</button>
+</section>
+
+<section id="letter">
+  <div class="stage rv bob"><img src="images/letter-bear.png" alt="A bear writing a letter"></div>
+  <h2 class="rv">I wrote you a letter</h2>
+  <button class="env rv" id="env" aria-label="Open the letter"><span class="flap"></span><span class="seal">💌</span></button>
+  <p class="sub rv" id="envhint">Tap the envelope</p>
+  <div class="letter" id="lt">
+    <p style="--i:0">Vaave&#128150,</p>
+    <p style="--i:1">I’m sorry for our fight. I never want to be the reason you feel hurt, and I hate that I was.</p>
+    <p style="--i:2">I should have listened more. You matter more to me than being right.</p>
+    <p style="--i:3">I don’t have money for a big gift right now, so I built you this instead, with my own hands and all of my heart.</p>
+    <p style="--i:4">Thank you for talking to me and for giving me another chance. I love you.</p>
+    <p style="--i:5;font-style:normal;font-weight:600">Yours, <br>NK</p>
+  </div>
+</section>
+
+<section id="hug">
+  <h2 class="rv">Can I get a hug?</h2>
+  <div class="stage flush rv" id="hs"><img class="b1" src="images/comfort-bears.jpg" alt="A brown bear gently tapping a grumpy white bear"><img class="b2" id="hug5" src="images/hugging-bears.png" alt="Two bears hugging with hearts"></div>
+  <button class="hold rv" id="hold" aria-label="Press and hold to hug">🤗<svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" stroke="#ffffff22"/><circle id="ring" cx="54" cy="54" r="46" stroke="#ff8fa3"/></svg></button>
+  <p class="sub rv" id="hh">Press and hold</p>
+</section>
+
+<section id="rose">
+  <h2 class="rv">A rose, because words feel too small</h2>
+  <img class="art rv bob" id="roseimg" src="images/rose-bear.jpg" alt="A smiling bear holding a red rose">
+  <p class="sub rv" id="rh">Tap the rose</p>
+</section>
+
+<section id="why">
+  <h2 class="rv">Why you’re my person</h2>
+  <div class="cards">
+    <button class="card rv" style="--d:.0s"><span class="in2"><span class="f"><i>💗</i>Your smile</span><span class="k">It fixes my worst day in a second.</span></span></button>
+    <button class="card rv" style="--d:.15s"><span class="in2"><span class="f"><i>🌷</i>Your heart</span><span class="k">You care so deeply, even when you’re upset.</span></span></button>
+    <button class="card rv" style="--d:.3s"><span class="in2"><span class="f"><i>🕊️</i>Your patience</span><span class="k">You talked to me anyway. That means everything.</span></span></button>
+    <button class="card rv" style="--d:.45s"><span class="in2"><span class="f"><i>✨</i>Our moments</span><span class="k">Even the quiet ones with you are my favourite.</span></span></button>
+  </div>
+  <p class="sub rv" id="wh">Tap each card</p>
+</section>
+
+<section id="gal">
+  <h2 class="rv">Places I dream of with you</h2>
+  <div class="photos">
+    <figure class="ph rv" style="margin:0"><img src="images/stars-couple.jpg" alt="Two people sitting under the stars above a city"><span>Under the stars, with you</span></figure>
+    <figure class="ph rv" style="margin:0"><img src="images/swing-sunset.jpg" alt="Two people holding hands on swings at sunset"><span>Swinging at sunset, hand in hand</span></figure>
+    <figure class="ph rv" style="margin:0"><img src="images/beach-walk.jpg" alt="Two people walking hand in hand on a beach"><span>Walking beside you, anywhere</span></figure>
+  </div>
+</section>
+
+<section id="end">
+  <div class="stage rv bob"><img src="images/dancing-bears.png" alt="Two bears dancing with confetti"></div>
+  <h2 class="rv">Will you forgive me?</h2>
+  <div class="choices rv"><button class="btn" id="yes">Yes 💖</button><button class="btn" id="no">No</button></div>
+</section>
+
+<div class="thanks" id="thanks"><div class="tcard">
+  <img id="t5" alt="Two bears hugging">
+  <h2>Thank you, Varsha.</h2>
+  <p>I promise to listen first, speak kindly, and make you laugh more. I love you.</p>
+  <p style="font-weight:700">NK</p>
+  <button class="btn" id="again">Read it again</button>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* sky */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,S=[],sh=null;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.3,s:.5+Math.random()*1.5}))}
+function draw(t){cx.clearRect(0,0,W,H);cx.fillStyle='#fff3e4';
+ for(const s of S){cx.globalAlpha=.3+.7*Math.abs(Math.sin(t/1000*s.s+s.p));cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+ if(!sh&&Math.random()<.004)sh={x:W*(.3+Math.random()*.7),y:Math.random()*H*.3,l:0};
+ if(sh){cx.globalAlpha=1-sh.l/40;cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(sh.x,sh.y);cx.lineTo(sh.x+60,sh.y-26);cx.stroke();sh.x-=14;sh.y+=6;if(++sh.l>40)sh=null}
+ if(!RM)requestAnimationFrame(draw)}
+size();addEventListener('resize',size);requestAnimationFrame(draw);
+/* title */
+const t=$('#t');t.textContent='';let n=0;
+t.dataset.t.split(' ').forEach((w,wi,a)=>{const ws=document.createElement('span');ws.className='w';[...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--i',n++);ws.appendChild(s)});t.appendChild(ws);if(wi<a.length-1){t.appendChild(document.createTextNode(' '));n++}});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
+$$('.rv').forEach(e=>io.observe(e));
+$('#start').onclick=()=>$('#letter').scrollIntoView();
+/* effects */
+const G=['💖','💗','💕','✨','🌸','🧸'];
+function burst(x,y,k=8,sp=1){if(RM)return;for(let i=0;i<k;i++){const s=document.createElement('span');s.className='fx';s.textContent=G[Math.random()*G.length|0];s.style.left=x+'px';s.style.top=y+'px';s.style.fontSize=(14+Math.random()*16)+'px';document.body.appendChild(s);const a=Math.random()*6.283,d=(40+Math.random()*110)*sp,dx=Math.cos(a)*d,dy=Math.sin(a)*d-40;
+ s.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+90}px)) scale(.8)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
+function petals(k){if(RM)return;for(let i=0;i<k;i++){const p=document.createElement('span');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.opacity=.6+Math.random()*.4;document.body.appendChild(p);const sw=(Math.random()-.5)*160;
+ p.animate([{transform:'translate(0,-30px) rotate(0)'},{transform:`translate(${sw}px,${innerHeight+40}px) rotate(${Math.random()*720}deg)`}],{duration:3000+Math.random()*3500,delay:Math.random()*900,easing:'ease-in',fill:'backwards'}).onfinish=()=>p.remove()}}
+addEventListener('pointerdown',e=>{if(!e.target.closest('.hold'))burst(e.clientX,e.clientY,5)});
+setInterval(()=>{if(document.hidden||RM)return;const h=document.createElement('span');h.className='fl';h.textContent='💗';h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*14)+'px';h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),13000)},1400);
+/* letter */
+$('#env').onclick=function(){if(this.classList.contains('open'))return;this.classList.add('open');$('#envhint').style.visibility='hidden';burst(innerWidth/2,this.getBoundingClientRect().top+50,10);setTimeout(()=>{this.classList.add('gone');$('#lt').classList.add('open')},800)};
+/* hug */
+const hold=$('#hold'),ring=$('#ring'),C=2*Math.PI*46;let t0=0,raf=0,done=false;
+ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+function tick(now){const p=Math.min((now-t0)/1500,1);ring.style.strokeDashoffset=C*(1-p);if(p>=1)return fin();raf=requestAnimationFrame(tick)}
+function go(e){if(done)return;e.preventDefault();t0=performance.now();hold.classList.add('on');raf=requestAnimationFrame(tick)}
+function stop(){if(done)return;cancelAnimationFrame(raf);hold.classList.remove('on');ring.style.strokeDashoffset=C}
+function fin(){done=true;hold.classList.remove('on');$('#hs').classList.add('done');$('#hh').textContent='Hug received. Thank you for forgiving me.';const r=$('#hs').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26,2)}
+hold.addEventListener('pointerdown',go);['pointerup','pointerleave','pointercancel'].forEach(v=>hold.addEventListener(v,stop));
+hold.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)go(e)});hold.addEventListener('keyup',stop);
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+/* rose */
+$('#roseimg').onclick=function(){petals(34);const r=this.getBoundingClientRect();burst(r.left+r.width*.62,r.top+r.height*.4,14,1.4);$('#rh').textContent='Every petal is a thank you.'};
+/* cards */
+$$('.card').forEach(c=>c.onclick=()=>{c.classList.toggle('flip');const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,6);if($$('.card.flip').length===4)$('#wh').textContent='That’s only four. I have a thousand more.'});
+/* tilt */
+$$('.ph').forEach(p=>{p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`perspective(700px) rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.03)`});['pointerleave','pointerup'].forEach(v=>p.addEventListener(v,()=>p.style.transform=''))});
+/* finale */
+const no=$('#no'),box=$('.choices');let tries=0;
+function dodge(e){e.preventDefault();tries++;const bw=no.offsetWidth,bh=no.offsetHeight;no.style.left=Math.random()*(box.clientWidth-bw)+'px';no.style.top=Math.random()*(box.clientHeight-bh)+'px';if(tries===5)no.textContent='Just press Yes 😄'}
+no.addEventListener('pointerenter',dodge);no.addEventListener('pointerdown',dodge);no.addEventListener('click',dodge);
+$('#yes').onclick=()=>{$('#t5').src=$('#hug5').src;$('#thanks').classList.add('show');for(let i=0;i<7;i++)setTimeout(()=>burst(innerWidth*Math.random(),innerHeight*(.3+Math.random()*.4),20,2.4),i*250);petals(40)};
+$('#again').onclick=()=>{$('#thanks').classList.remove('show');scrollTo({top:0})};
+</script>
+</body>
+</html>
